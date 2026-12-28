@@ -1,0 +1,58 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mariadb-sql-lint-vi"
+version = "0.1.0"
+description = "Linter for MariaDB migration scripts with Vietnamese and English messages (text, JSON, SARIF)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Nguyen Thanh An" }]
+keywords = ["mariadb", "sql", "lint", "migrations", "sarif", "vietnamese"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Natural Language :: English",
+  "Natural Language :: Vietnamese",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: SQL",
+  "Topic :: Database",
+  "Topic :: Software Development :: Quality Assurance",
+  "Typing :: Typed",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/thanhan92f1/mariadb-sql-lint-vi"
+Issues = "https://github.com/thanhan92f1/mariadb-sql-lint-vi/issues"
+Changelog = "https://github.com/thanhan92f1/mariadb-sql-lint-vi/blob/main/CHANGELOG.md"
+
+[project.scripts]
+mariadb-sql-lint-vi = "mariadb_sql_lint.cli:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "mypy>=1.10", "ruff>=0.6"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mariadb_sql_lint"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF"]
+ignore = ["E501", "RUF001", "RUF002", "RUF003", "SIM905"]
+
+[tool.mypy]
+strict = true
+python_version = "3.10"
+files = ["src", "tests"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
